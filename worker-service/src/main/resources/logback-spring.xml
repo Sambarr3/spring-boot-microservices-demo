@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <property name="LOG_BASE" value="C:/logs/worker_service"/>
+
+  <!-- ── INFO appender ──────────────────────────────── -->
+  <appender name="FILE-INFO"
+            class="ch.qos.logback.classic.sift.SiftingAppender">
+    <discriminator
+        class="ch.qos.logback.classic.sift.MDCBasedDiscriminator">
+      <key>logPath</key>
+      <defaultValue>other/Unknown</defaultValue>
+    </discriminator>
+    <sift>
+      <appender name="INFO-${logPath}"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_BASE}/${logPath}/info.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+          <level>INFO</level>
+          <onMatch>ACCEPT</onMatch>
+          <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+          <fileNamePattern>
+            ${LOG_BASE}/${logPath}/info.%d{yyyy-MM-dd}.log
+          </fileNamePattern>
+          <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+          <pattern>%d{HH:mm:ss.SSS} [%thread] INFO  %logger{36} - %msg%n</pattern>
+        </encoder>
+      </appender>
+    </sift>
+  </appender>
+
+  <!-- ── DEBUG appender ─────────────────────────────── -->
+  <appender name="FILE-DEBUG"
+            class="ch.qos.logback.classic.sift.SiftingAppender">
+    <discriminator
+        class="ch.qos.logback.classic.sift.MDCBasedDiscriminator">
+      <key>logPath</key>
+      <defaultValue>other/Unknown</defaultValue>
+    </discriminator>
+    <sift>
+      <appender name="DEBUG-${logPath}"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_BASE}/${logPath}/debug.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+          <level>DEBUG</level>
+          <onMatch>ACCEPT</onMatch>
+          <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+          <fileNamePattern>
+            ${LOG_BASE}/${logPath}/debug.%d{yyyy-MM-dd}.log
+          </fileNamePattern>
+          <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+          <pattern>%d{HH:mm:ss.SSS} [%thread] DEBUG %logger{36} - %msg%n</pattern>
+        </encoder>
+      </appender>
+    </sift>
+  </appender>
+
+  <!-- ── ERROR appender ─────────────────────────────── -->
+  <appender name="FILE-ERROR"
+            class="ch.qos.logback.classic.sift.SiftingAppender">
+    <discriminator
+        class="ch.qos.logback.classic.sift.MDCBasedDiscriminator">
+      <key>logPath</key>
+      <defaultValue>other/Unknown</defaultValue>
+    </discriminator>
+    <sift>
+      <appender name="ERROR-${logPath}"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_BASE}/${logPath}/error.log</file>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+          <level>ERROR</level>
+          <onMatch>ACCEPT</onMatch>
+          <onMismatch>DENY</onMismatch>
+        </filter>
+        <rollingPolicy
+            class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+          <fileNamePattern>
+            ${LOG_BASE}/${logPath}/error.%d{yyyy-MM-dd}.log
+          </fileNamePattern>
+          <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+          <pattern>%d{HH:mm:ss.SSS} [%thread] ERROR %logger{36} - %msg%n</pattern>
+        </encoder>
+      </appender>
+    </sift>
+  </appender>
+
+  <!-- ── Console (optional, handy during dev) ───────── -->
+  <appender name="CONSOLE"
+            class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss} %-5level [%X{logPath}] %logger{20} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ── Root: wire everything up ───────────────────── -->
+  <root level="DEBUG">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="FILE-INFO"/>
+    <appender-ref ref="FILE-DEBUG"/>
+    <appender-ref ref="FILE-ERROR"/>
+  </root>
+
+</configuration>
